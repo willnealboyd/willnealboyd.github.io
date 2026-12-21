@@ -3,264 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Will Neal-Boyd · Engineer</title>
-<meta name="claude:search" content="A single-page personal engineering portfolio for recruiters and hiring teams. Visitors read a short introduction, browse project case studies, see skills and experience, and find resume and contact links. Deep green hero with a blueprint-style line drawing, clean sans-serif type, white sections below.">
-<meta name="description" content="Will Neal-Boyd, engineer. Projects, experience and contact.">
+<title>Will Neal-Boyd</title>
+<meta name="claude:search" content="A personal portfolio website with three tabs: Spaceflight, Design and About. A dark, minimal, futuristic look with a large illustration of a space station above the curve of the Earth, white type and a pale blue accent. Visitors switch tabs to read project case studies, client design work, background and contact links. Similar in feel to aerospace company websites.">
+<meta name="description" content="Will Neal-Boyd: designer and manufacturing engineer working toward human spaceflight.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1a17);--ink:light-dark(#10201c,#e8f1ee);--mute:light-dark(#4d5f5a,#a3b7b1);
---line:light-dark(#dfe6e3,#24352f);--card:light-dark(#f5f8f6,#13241f);
---deep:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00695a,#9fe0b8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#050608;--panel:#0c0f13;--line:#1d232b;--ink:#f3f5f7;--mute:#9aa4af;--acc:#9cc8ff;--ph:#ffd27a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(40px,6.4vw,76px);font-weight:300;letter-spacing:-.03em}
+h2{font-size:clamp(30px,4vw,48px);font-weight:300;letter-spacing:-.02em}
 h3{font-size:21px;line-height:1.2}
+p{margin:0}
 a{color:var(--acc)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.ph{display:inline-block;font-size:13px;font-weight:600;background:#fff2d6;color:#6b4300;border:1px dashed #d9a441;border-radius:6px;padding:2px 8px}
-
-/* banner */
-.draft{background:var(--coral);color:#2a0b05;font-size:14px;font-weight:500;text-align:center;padding:8px 16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.ph{display:inline-block;font-size:13px;color:var(--ph);border:1px dashed #7a6232;border-radius:4px;padding:2px 8px;line-height:1.5}
+.draft{font-size:13.5px;color:#1b1406;background:var(--ph);text-align:center;padding:7px 16px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:1px solid #0b5a4e}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
-nav b{font-family:"Inter Tight";font-size:19px;letter-spacing:-.01em}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;font-size:15px;padding:10px 12px;display:block;border-radius:8px}
-nav a:hover{background:#0b5a4e}
+header.top{position:sticky;top:0;z-index:10;background:rgba(5,6,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.mark{font-family:"Inter Tight";font-weight:600;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+[role=tablist]{display:flex;gap:2px}
+[role=tab]{font:500 15px Inter,sans-serif;color:var(--mute);background:none;border:0;min-height:44px;padding:0 14px;cursor:pointer;position:relative}
+[role=tab]:hover{color:var(--ink)}
+[role=tab][aria-selected=true]{color:var(--ink)}
+[role=tab][aria-selected=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--ink)}
 
 /* hero */
-.hero{background:var(--deep);color:#fff;padding:clamp(48px,7vw,96px) 0 clamp(56px,7vw,100px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
-.hero .role{font-size:clamp(19px,2.2vw,23px);color:var(--lime);margin:18px 0 14px;font-weight:500}
-.hero p{max-width:56ch;color:#d6e9e3;margin:0 0 26px}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15.5px}
-.btn.p{background:var(--lime);color:var(--deep)}
-.btn.s{border:1.5px solid #6fb3a3;color:#fff}
-.btn:hover{filter:brightness(1.07)}
-.hero svg{width:100%;height:auto;display:block}
-.hero .ph{margin-top:22px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:520px;margin:0 auto}}
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-bottom:clamp(40px,7vw,88px);padding-top:clamp(120px,22vw,260px)}
+.hero .kicker{color:var(--acc);font-size:16px;margin-bottom:16px}
+.hero .sub{max-width:58ch;color:#c9d1d9;font-size:clamp(17px,1.6vw,19px);margin-top:20px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink)}
+.btn.p{background:var(--ink);color:#050608}
+.btn.s{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.86}
 
 /* sections */
-section{padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid var(--line)}
-.lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
+section{padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.head p{color:var(--mute);max-width:60ch}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
 
-.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
-.about p{max-width:65ch}
-.facts{display:grid;gap:0;border-top:2px solid var(--ink);align-self:start}
-.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.focus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.focus div{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.focus div:last-child{border-right:0;margin-right:0}
+.focus svg{width:44px;height:44px;margin-bottom:18px}
+.focus p{color:var(--mute);font-size:15.5px;margin-top:10px}
+@media(max-width:900px){.focus{grid-template-columns:repeat(2,minmax(0,1fr))}.focus div:nth-child(2){border-right:0;margin-right:0}}
+@media(max-width:520px){.focus{grid-template-columns:minmax(0,1fr)}.focus div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}}
+
+.work{display:grid;gap:clamp(48px,7vw,96px)}
+.case{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.case:nth-child(even) .art{order:2}
+.art{aspect-ratio:4/3;background:radial-gradient(120% 90% at 30% 20%,#141b24,#07090c);border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.art svg{width:78%;height:auto}
+.case .meta{color:var(--acc);font-size:14.5px;margin-bottom:14px}
+.case p.d{color:#c3cbd3;margin-top:16px;max-width:56ch}
+.case dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+.case dt{color:var(--mute)}
+.case dd{margin:0}
+.case .ph{margin-top:18px}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .art{order:0}}
+
+.tl{display:grid;gap:0;border-top:1px solid var(--line)}
+.tl div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.tl .w{color:var(--mute);font-size:15px}
+.tl p{color:var(--mute);margin-top:6px;max-width:64ch}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* design tab */
+.clients{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.client{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.client .art{border:0;border-radius:0;border-bottom:1px solid var(--line);aspect-ratio:16/10}
+.client .b{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:12px;flex:1}
+.client .who{font-family:"Inter Tight";font-size:clamp(24px,2.6vw,32px);font-weight:300;letter-spacing:-.02em}
+.client p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;color:#c3cbd3;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+@media(max-width:760px){.clients{grid-template-columns:minmax(0,1fr)}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,6vw,88px)}
+.about .bio p{font-size:clamp(18px,1.8vw,21px);line-height:1.55;color:#d8dee4;margin-bottom:20px;max-width:58ch}
+.facts{border-top:1px solid var(--ink);align-self:start}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .facts span{color:var(--mute)}
+.facts b{font-weight:500;text-align:right}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.proj .img{aspect-ratio:16/9;background:var(--deep);display:grid;place-items:center}
-.proj .img svg{width:62%;height:auto}
-.proj .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
-.proj p{margin:0;color:var(--mute);font-size:15.5px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags span{font-size:13px;padding:3px 10px;border-radius:99px;background:light-dark(#e3efe9,#1d3a32);color:var(--ink)}
-.proj .links{display:flex;gap:16px;font-size:15px;font-weight:600}
-
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
-.skills h3{font-size:17px;margin-bottom:10px;color:var(--acc)}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.skills h3{font-size:16px;color:var(--acc);margin-bottom:12px;font-weight:500}
 .skills ul{list-style:none;margin:0;padding:0}
-.skills li{padding:7px 0;border-bottom:1px solid var(--line)}
+.skills li{padding:9px 0;border-bottom:1px solid var(--line);color:#d8dee4}
+@media(max-width:760px){.skills{grid-template-columns:minmax(0,1fr)}}
 
-.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 32px 28px}
-.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
-.tl .when{font-size:14px;color:var(--mute)}
-.tl p{margin:6px 0 0;color:var(--mute);max-width:65ch}
+.contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.contact a{background:var(--bg);padding:24px;text-decoration:none;color:var(--ink);min-height:110px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.contact a:hover{background:var(--panel)}
+.contact small{color:var(--mute);font-size:14px}
+.contact span{font-family:"Inter Tight";font-size:18px;overflow-wrap:anywhere}
+@media(max-width:900px){.contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.contact{grid-template-columns:minmax(0,1fr)}}
 
-.contact{background:var(--deep);color:#fff;border:0}
-.contact h2{color:#fff}
-.contact .lede{color:#cfe5de}
-.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
-.clist a{display:block;background:#0b5a4e;color:#fff;text-decoration:none;border-radius:14px;padding:18px 20px;min-height:44px}
-.clist a:hover{background:#0f6b5d}
-.clist small{display:block;color:var(--lime);font-size:13.5px;margin-bottom:4px}
-.clist span{font-weight:600;overflow-wrap:anywhere}
-footer{background:var(--deep);color:#9cc3b8;font-size:14px;padding:22px 0;border-top:1px solid #0b5a4e}
+footer{padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+[role=tabpanel][hidden]{display:none}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+.station{animation:drift 18s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.station{animation:none}}
 </style>
 </head>
 <body>
 
-<div class="draft" role="note">Preview draft. Highlighted items marked “Placeholder” are sample text to be replaced with Will’s real details.</div>
+<div class="draft" role="note">Preview draft. Text in dashed yellow boxes, and anything marked sample, will be replaced with Will’s real content.</div>
 
-<nav aria-label="Main">
+<header class="top">
   <div class="wrap">
-    <b>Will Neal-Boyd</b>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Will Neal-Boyd</h1>
-      <div class="role">Engineer building practical, well-tested things</div>
-      <p>I design, build and test projects from first sketch to working prototype. Below are a few of the things I’ve made, what I learned, and how to reach me.</p>
-      <div class="btns">
-        <a class="btn p" href="#projects">See my projects</a>
-        <a class="btn s" href="#contact">Get in touch</a>
-      </div>
-      <span class="ph">Placeholder: headline and intro to be rewritten for your target roles</span>
-    </div>
-    <svg viewBox="0 0 520 400" role="img" aria-label="Blueprint-style drawing of a gear, a circuit trace and a measured bracket">
-      <defs>
-        <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#0e5f52" stroke-width="1"/></pattern>
-      </defs>
-      <rect x="0" y="0" width="520" height="400" rx="18" fill="#003a32"/>
-      <rect x="0" y="0" width="520" height="400" rx="18" fill="url(#g)"/>
-      <g fill="none" stroke="#e6f5c8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <!-- gear -->
-        <g transform="translate(170 175)">
-          <circle r="78"/><circle r="30"/><circle r="8" fill="#e6f5c8"/>
-          <g id="t"><path d="M-11 -78 L-8 -98 H8 L11 -78"/></g>
-          <use href="#t" transform="rotate(30)"/><use href="#t" transform="rotate(60)"/><use href="#t" transform="rotate(90)"/>
-          <use href="#t" transform="rotate(120)"/><use href="#t" transform="rotate(150)"/><use href="#t" transform="rotate(180)"/>
-          <use href="#t" transform="rotate(210)"/><use href="#t" transform="rotate(240)"/><use href="#t" transform="rotate(270)"/>
-          <use href="#t" transform="rotate(300)"/><use href="#t" transform="rotate(330)"/>
-          <path d="M-30 0H30M0 -30V30" stroke-dasharray="4 5" stroke-width="1.4"/>
-        </g>
-        <!-- bracket with dimensions -->
-        <path d="M300 250 H460 V300 H350 V350 H300 Z"/>
-        <circle cx="325" cy="325" r="9"/><circle cx="430" cy="275" r="9"/>
-        <path d="M300 372 H460" stroke-width="1.3"/><path d="M300 366v12M460 366v12" stroke-width="1.3"/>
-        <path d="M478 250 V350" stroke-width="1.3"/><path d="M472 250h12M472 350h12" stroke-width="1.3"/>
-      </g>
-      <g fill="#e6f5c8" font-family="Inter, sans-serif" font-size="12">
-        <text x="362" y="392">120.0 mm</text>
-        <text x="486" y="304" transform="rotate(90 486 304)">75.0</text>
-        <text x="110" y="292">Ø 196 · 12 T</text>
-      </g>
-      <!-- circuit trace -->
-      <g fill="none" stroke="#ff6f59" stroke-width="2.4" stroke-linecap="round">
-        <path d="M300 60 H380 L410 90 H480"/><path d="M300 100 H360 L390 130 H450 V200"/><path d="M340 160 H400"/>
-      </g>
-      <g fill="#ff6f59"><circle cx="300" cy="60" r="6"/><circle cx="480" cy="90" r="6"/><circle cx="300" cy="100" r="6"/><circle cx="450" cy="200" r="6"/><circle cx="340" cy="160" r="6"/><circle cx="400" cy="160" r="6"/></g>
-      <rect x="402" y="40" width="54" height="32" rx="4" fill="#003a32" stroke="#e6f5c8" stroke-width="2"/>
-      <text x="429" y="61" text-anchor="middle" fill="#e6f5c8" font-family="Inter, sans-serif" font-size="12">MCU</text>
-    </svg>
+    <a class="mark" href="#spaceflight">Will Neal-Boyd</a>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" id="t-spaceflight" aria-controls="spaceflight" aria-selected="true">Spaceflight</button>
+      <button role="tab" id="t-design" aria-controls="design" aria-selected="false" tabindex="-1">Design</button>
+      <button role="tab" id="t-about" aria-controls="about" aria-selected="false" tabindex="-1">About</button>
+    </nav>
   </div>
 </header>
 
 <main>
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>About me</h2>
-      <p>I’m an engineer who likes turning a fuzzy problem into something that works on the bench. I enjoy the whole loop: figuring out what the requirements really are, sketching options, building, measuring, and iterating until it holds up.</p>
-      <p>I’m currently looking for roles where I can own projects end to end and learn from a strong team.</p>
-      <span class="ph">Placeholder: replace with your real background, school or degree, and what you’re looking for</span>
+<!-- ============ SPACEFLIGHT ============ -->
+<div role="tabpanel" id="spaceflight" aria-labelledby="t-spaceflight">
+  <div class="hero">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="earth" cx="50%" cy="0%" r="80%">
+          <stop offset="0" stop-color="#2a5d8f"/><stop offset=".45" stop-color="#0f2a47"/><stop offset="1" stop-color="#050a12"/>
+        </radialGradient>
+        <linearGradient id="limb" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfe0ff" stop-opacity=".9"/><stop offset="1" stop-color="#4f8fd0" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#eef2f6"/><stop offset=".55" stop-color="#aeb7c1"/><stop offset="1" stop-color="#5a636d"/>
+        </linearGradient>
+        <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2b4a72"/><stop offset="1" stop-color="#111f33"/>
+        </linearGradient>
+        <pattern id="cells" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" fill="none" stroke="#5f86b8" stroke-opacity=".55" stroke-width="1"/></pattern>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".5" stop-color="#050608" stop-opacity="0"/><stop offset="1" stop-color="#050608" stop-opacity=".92"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="#050608"/>
+      <g id="stars" fill="#fff"></g>
+      <!-- Earth -->
+      <ellipse cx="800" cy="1900" rx="1700" ry="1240" fill="url(#earth)"/>
+      <ellipse cx="800" cy="1900" rx="1700" ry="1240" fill="none" stroke="url(#limb)" stroke-width="10"/>
+      <ellipse cx="800" cy="1905" rx="1712" ry="1252" fill="none" stroke="#7fb6ee" stroke-opacity=".25" stroke-width="26"/>
+      <g fill="#e9f2fb" opacity=".18">
+        <ellipse cx="540" cy="720" rx="180" ry="18"/><ellipse cx="980" cy="700" rx="240" ry="14"/><ellipse cx="1280" cy="760" rx="160" ry="22"/><ellipse cx="300" cy="790" rx="140" ry="16"/>
+      </g>
+      <!-- Station -->
+      <g transform="translate(1030 215) rotate(-8) scale(.8)"><g class="station">
+        <!-- truss -->
+        <rect x="-330" y="-6" width="660" height="12" fill="#8a939d"/>
+        <path d="M-330 -6 L-300 6 M-300 -6 L-270 6 M-270 -6 L-240 6 M-240 -6 L-210 6 M-210 -6 L-180 6 M180 -6 L210 6 M210 -6 L240 6 M240 -6 L270 6 M270 -6 L300 6 M300 -6 L330 6" stroke="#4a535c" stroke-width="2"/>
+        <!-- solar arrays -->
+        <g>
+          <rect x="-320" y="-150" width="110" height="138" fill="url(#panel)"/><rect x="-320" y="-150" width="110" height="138" fill="url(#cells)"/>
+          <rect x="-320" y="12" width="110" height="138" fill="url(#panel)"/><rect x="-320" y="12" width="110" height="138" fill="url(#cells)"/>
+          <rect x="210" y="-150" width="110" height="138" fill="url(#panel)"/><rect x="210" y="-150" width="110" height="138" fill="url(#cells)"/>
+          <rect x="210" y="12" width="110" height="138" fill="url(#panel)"/><rect x="210" y="12" width="110" height="138" fill="url(#cells)"/>
+          <path d="M-320 -150h110M-320 150h110M210 -150h110M210 150h110" stroke="#9cc8ff" stroke-opacity=".5" stroke-width="2"/>
+        </g>
+        <!-- radiators -->
+        <rect x="-120" y="-96" width="40" height="84" fill="#dfe5ea" opacity=".85"/>
+        <rect x="80" y="12" width="40" height="84" fill="#dfe5ea" opacity=".85"/>
+        <!-- modules -->
+        <rect x="-150" y="-30" width="300" height="60" rx="30" fill="url(#hull)"/>
+        <path d="M-150 18 H150" stroke="#5a636d" stroke-opacity=".5" stroke-width="2"/>
+        <path d="M-90 -30v60M-20 -30v60M50 -30v60" stroke="#6c7680" stroke-opacity=".55" stroke-width="2"/>
+        <rect x="-24" y="-112" width="48" height="84" rx="22" fill="url(#hull)"/>
+        <rect x="-24" y="28" width="48" height="70" rx="22" fill="url(#hull)"/>
+        <circle cx="150" cy="0" r="22" fill="url(#hull)"/>
+        <circle cx="-150" cy="0" r="18" fill="#c8d0d8"/>
+        <circle cx="190" cy="0" r="10" fill="#9aa4af"/>
+        <rect x="172" y="-6" width="20" height="12" fill="#9aa4af"/>
+        <!-- windows -->
+        <g fill="#9cc8ff"><circle cx="-60" cy="-6" r="4"/><circle cx="-44" cy="-6" r="4"/><circle cx="0" cy="-80" r="5"/></g>
+        <!-- light edge -->
+        <path d="M-120 -30 H120" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+      </g></g>
+      <rect width="1600" height="900" fill="url(#fade)"/>
+    </svg>
+    <div class="wrap">
+      <div class="kicker">Spaceflight</div>
+      <h1>Designing the places<br>people live in space.</h1>
+      <p class="sub">I’m a Stanford product designer and manufacturing engineer focused on human spaceflight: crew integration, life support layout, and the interiors of stations and planetary habitats.</p>
+      <div class="btns">
+        <a class="btn p" href="#work">See spaceflight work</a>
+        <button class="btn s" type="button" data-go="about">Contact</button>
+      </div>
     </div>
-    <div class="facts" aria-label="Quick facts">
-      <div><span>Focus</span><b>Your discipline</b></div>
-      <div><span>Education</span><b>Degree, school, year</b></div>
-      <div><span>Based in</span><b>City, open to relocation?</b></div>
-      <div><span>Looking for</span><b>Full-time, internship, co-op</b></div>
-      <div><span>Status</span><b>Available from month</b></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Where I want to work</h2>
+        <p>Human spaceflight is a design problem as much as an engineering one. Every handhold, rack and hatch has to work for a person in a suit, in microgravity, on a tight mass budget, and it has to be buildable.</p>
+      </div>
+      <div class="focus" id="focus"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
-    <p class="lede">A few things I’ve designed and built. Each card links to a write-up, code or demo. <span class="ph">Placeholder: all three projects are samples</span></p>
-    <div class="grid" id="proj"></div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills and tools</h2>
-    <p class="lede">What I work with day to day. <span class="ph">Placeholder: sample list</span></p>
-    <div class="skills" id="sk"></div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <p class="lede">Roles, internships and teams I’ve been part of. <span class="ph">Placeholder: sample entries</span></p>
-    <ol class="tl" id="tl"></ol>
-    <a class="btn p" style="background:var(--deep);color:#fff" href="#contact">Download resume (PDF)</a>
-    <span class="ph" style="margin-left:8px">Placeholder: resume file not added yet</span>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Let’s talk</h2>
-    <p class="lede">I’m happy to chat about roles, projects or anything on this page. Email is the fastest way to reach me. <span class="ph">Placeholder: links below go nowhere yet</span></p>
-    <div class="clist">
-      <a href="#contact"><small>Email</small><span>hello@willnealboyd.com</span></a>
-      <a href="#contact"><small>LinkedIn</small><span>linkedin.com/in/your-profile</span></a>
-      <a href="#contact"><small>GitHub</small><span>github.com/your-username</span></a>
-      <a href="#contact"><small>Resume</small><span>Download PDF</span></a>
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Spaceflight projects</h2>
+        <p>Projects that show how I design for crews and build what I design. <span class="ph">Sample projects: send me your real ones</span></p>
+      </div>
+      <div class="work" id="cases"></div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Experience</h2>
+        <p>Roles, teams and research. <span class="ph">Sample entries: replace with your real roles</span></p>
+      </div>
+      <div class="tl" id="tl"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ DESIGN ============ -->
+<div role="tabpanel" id="design" aria-labelledby="t-design" hidden>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h1>Design work</h1>
+        <p>Client projects where I took a brief from research to a finished, manufacturable product. The same process I bring to hardware: understand the people, prototype fast, and design for how it gets made.</p>
+      </div>
+      <div class="clients" id="clients"></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>How I work</h2>
+        <p>The loop I run on every project, from client briefs to flight hardware concepts.</p>
+      </div>
+      <div class="focus" id="process"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div role="tabpanel" id="about" aria-labelledby="t-about" hidden>
+  <section>
+    <div class="wrap about">
+      <div class="bio">
+        <h1 style="margin-bottom:32px">About</h1>
+        <p>I’m Will Neal-Boyd, finishing a BS in Design at Stanford in the Product Realization and Manufacturing track. I like the full arc of making something: talking to the people who’ll use it, sketching, building, testing, and getting it into production.</p>
+        <p>I want to spend my career on human spaceflight, designing the stations, habitats and systems that keep crews alive and let them do their best work. My strengths are industrial design and manufacturing, and I want to bring both to teams building for orbit, the Moon and Mars.</p>
+        <span class="ph">Draft bio: tell me what you’d change, plus a line about what got you into spaceflight</span>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Skills and tools</h2>
+        <p>What I use day to day. <span class="ph">Sample list: confirm or edit</span></p>
+      </div>
+      <div class="skills" id="skills"></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <h2>Get in touch</h2>
+        <p>Email is the fastest way to reach me. I’m open to full-time roles starting after graduation. <span class="ph">Links go nowhere yet</span></p>
+      </div>
+      <div class="contact">
+        <a href="#about"><small>Email</small><span>hello@willnealboyd.com</span></a>
+        <a href="#about"><small>LinkedIn</small><span>linkedin.com/in/…</span></a>
+        <a href="#about"><small>Resume</small><span>Download PDF</span></a>
+        <a href="https://github.com/willnealboyd"><small>GitHub</small><span>github.com/willnealboyd</span></a>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
-<footer><div class="wrap">© <span id="yr">2026</span> Will Neal-Boyd · willnealboyd.com</div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Will Neal-Boyd</span><span>willnealboyd.com</span></div></footer>
 
 <script>
 {
-const icons={
-  robot:'<svg viewBox="0 0 100 70" fill="none" stroke="#e6f5c8" stroke-width="3" stroke-linejoin="round"><rect x="25" y="15" width="50" height="34" rx="6"/><circle cx="40" cy="32" r="5"/><circle cx="60" cy="32" r="5"/><path d="M50 15V5M15 32h10M75 32h10"/><circle cx="35" cy="60" r="7"/><circle cx="65" cy="60" r="7"/></svg>',
-  chart:'<svg viewBox="0 0 100 70" fill="none" stroke="#e6f5c8" stroke-width="3" stroke-linecap="round"><path d="M10 60H90M10 60V8"/><path d="M18 50 35 34 50 42 68 20 86 26" stroke="#ff6f59"/><circle cx="68" cy="20" r="4" fill="#ff6f59" stroke="none"/></svg>',
-  bridge:'<svg viewBox="0 0 100 70" fill="none" stroke="#e6f5c8" stroke-width="3" stroke-linejoin="round"><path d="M5 50H95M15 50 30 22 45 50 60 22 75 50 90 22M30 22H90"/><path d="M15 50V64M85 50V64"/></svg>'
+const S='fill="none" stroke="#9cc8ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const ic={
+  crew:`<svg viewBox="0 0 44 44" ${S}><circle cx="22" cy="12" r="6"/><path d="M12 38v-8a10 10 0 0 1 20 0v8"/><path d="M6 22h6M32 22h6"/></svg>`,
+  eclss:`<svg viewBox="0 0 44 44" ${S}><path d="M8 22a14 14 0 0 1 24-10"/><path d="M36 22a14 14 0 0 1-24 10"/><path d="M32 6v6h-6M12 38v-6h6"/><circle cx="22" cy="22" r="4"/></svg>`,
+  station:`<svg viewBox="0 0 44 44" ${S}><rect x="12" y="18" width="20" height="8" rx="4"/><path d="M4 22h8M32 22h8"/><rect x="2" y="10" width="6" height="24"/><rect x="36" y="10" width="6" height="24"/></svg>`,
+  habitat:`<svg viewBox="0 0 44 44" ${S}><path d="M4 36h36"/><path d="M8 36a14 14 0 0 1 28 0"/><path d="M16 36v-6h12v6"/><circle cx="34" cy="9" r="3"/></svg>`,
+  research:`<svg viewBox="0 0 44 44" ${S}><circle cx="18" cy="18" r="10"/><path d="M26 26l12 12"/></svg>`,
+  sketch:`<svg viewBox="0 0 44 44" ${S}><path d="M8 36l4-12L30 6l8 8-18 18z"/><path d="M26 10l8 8"/></svg>`,
+  build:`<svg viewBox="0 0 44 44" ${S}><rect x="6" y="20" width="32" height="16" rx="2"/><path d="M14 20v-8h16v8M22 26v4"/></svg>`,
+  test:`<svg viewBox="0 0 44 44" ${S}><path d="M6 36h32M6 36V8"/><path d="M10 30l8-8 6 4 10-14"/></svg>`
 };
-const projects=[
-  {t:'Autonomous line-following robot',i:'robot',d:'Designed the chassis, wired the sensor array and tuned a PID controller so the robot holds a track at speed. Cut lap time 30% across three revisions.',tags:['Embedded C','PID control','CAD','Prototyping']},
-  {t:'Sensor data dashboard',i:'chart',d:'Built a small pipeline that logs readings from a microcontroller and shows them live in the browser, with alerts when values drift out of range.',tags:['Python','JavaScript','Data logging']},
-  {t:'Truss bridge design challenge',i:'bridge',d:'Modelled load paths, ran hand calculations and simulation, then built and load-tested a balsa truss that carried 180× its own weight.',tags:['Statics','FEA','Testing']}
+const focus=[
+  {i:'crew',h:'Crew integration',p:'Fitting hardware, tasks and interiors to the human body, in suits and in microgravity.'},
+  {i:'eclss',h:'Life support layout',p:'Packaging air, water and thermal systems so crews can use and maintain them.'},
+  {i:'station',h:'Space stations',p:'Modules, racks and interiors for commercial stations in low Earth orbit.'},
+  {i:'habitat',h:'Planetary habitats',p:'Surface living and working space for long stays on the Moon and Mars.'}
 ];
-const skills=[
-  {h:'Languages',l:['Python','C / C++','JavaScript','MATLAB']},
-  {h:'Tools',l:['Git and GitHub','SolidWorks or Fusion 360','Linux','Oscilloscope and multimeter']},
-  {h:'Methods',l:['Prototyping and testing','Requirements and design reviews','Data analysis','Technical writing']}
+const process=[
+  {i:'research',h:'Research',p:'Talk to the people who will use it and define what actually matters.'},
+  {i:'sketch',h:'Concept',p:'Sketch wide, then narrow to the ideas worth building.'},
+  {i:'build',h:'Prototype',p:'Build fast in foam, print, sheet metal or machined parts.'},
+  {i:'test',h:'Test and refine',p:'Put it in people’s hands, measure, and iterate toward production.'}
+];
+const art={
+  rack:`<svg viewBox="0 0 400 300" ${S}><rect x="120" y="30" width="160" height="240" rx="6"/><path d="M120 90h160M120 150h160M120 210h160"/><rect x="140" y="102" width="50" height="36" rx="3"/><rect x="200" y="102" width="60" height="36" rx="3"/><circle cx="160" cy="60" r="12"/><path d="M200 54h60M200 66h40"/><path d="M90 60h20M90 60v180h20" stroke-dasharray="4 6"/><text x="70" y="154" fill="#9aa4af" stroke="none" font-family="Inter" font-size="13" transform="rotate(-90 70 154)">2000 mm</text><path d="M300 170c30 0 40 20 40 50" stroke="#fff"/><circle cx="340" cy="226" r="5" fill="#fff" stroke="none"/></svg>`,
+  hab:`<svg viewBox="0 0 400 300" ${S}><path d="M30 240h340"/><path d="M80 240a120 120 0 0 1 240 0"/><path d="M110 240a90 90 0 0 1 180 0" stroke-dasharray="4 6"/><path d="M80 180h240" stroke-opacity=".6"/><rect x="120" y="196" width="40" height="44"/><rect x="240" y="196" width="44" height="30"/><circle cx="200" cy="140" r="14"/><path d="M200 154v30M186 166h28"/><text x="168" y="276" fill="#9aa4af" stroke="none" font-family="Inter" font-size="13">Ø 8.0 m</text></svg>`,
+  rail:`<svg viewBox="0 0 400 300" ${S}><path d="M50 150h300"/><rect x="70" y="138" width="260" height="24" rx="12"/><path d="M110 138v-40h60v40M230 162v40h60v-40"/><circle cx="140" cy="86" r="10" fill="#fff" stroke="none"/><path d="M60 230h280" stroke-opacity=".5"/><path d="M60 224v12M340 224v12" stroke-opacity=".5"/><text x="168" y="256" fill="#9aa4af" stroke="none" font-family="Inter" font-size="13">610 mm</text></svg>`,
+  nyt:`<svg viewBox="0 0 400 250" ${S}><rect x="90" y="40" width="220" height="170" rx="4"/><path d="M110 70h180" stroke="#fff" stroke-width="3"/><path d="M110 92h120M110 108h150M110 124h90"/><rect x="240" y="92" width="50" height="50"/><path d="M110 160h180M110 176h140"/></svg>`,
+  sun:`<svg viewBox="0 0 400 250" ${S}><circle cx="200" cy="100" r="36"/><path d="M200 44v-16M200 172v-16M144 100h-16M272 100h-16M160 60l-11-11M240 140l11 11M240 60l11-11M160 140l-11 11"/><path d="M110 210h180" /><path d="M150 210v-24h100v24"/></svg>`
+};
+const cases=[
+  {a:'rack',m:'Sample project · Station interior',t:'Crew-serviceable stowage rack',d:'A modular rack for a commercial station module, designed so one crew member can swap a payload drawer in under a minute without tools.',r:'Industrial design, CAD, sheet metal prototype',tl:'Solo, 10 weeks'},
+  {a:'hab',m:'Sample project · Planetary habitat',t:'Lunar surface habitat interior',d:'An interior layout for a four-person surface habitat, balancing private crew quarters, galley, hygiene and life support access in a single deck.',r:'Layout, human factors, full-scale mockup',tl:'Team of 4, one quarter'},
+  {a:'rail',m:'Sample project · Manufacturing',t:'Microgravity handrail family',d:'A set of handrails and foot restraints designed for injection molding and machining, tested with gloved hands for grip and reach.',r:'DFM, machining, user testing',tl:'Solo, 6 weeks'}
 ];
 const exp=[
-  {r:'Engineering intern · Company name',w:'Summer 2026',d:'What you owned, what you built, and one measurable result.'},
-  {r:'Team member · Student project team',w:'2024 to present',d:'Your role on the team and the subsystem you were responsible for.'},
-  {r:'Degree · University name',w:'Expected graduation year',d:'Relevant coursework, honors or GPA if you want to include it.'}
+  {w:'Summer 2026',h:'Internship · Company name',p:'What you owned, what you built, and one result.'},
+  {w:'2024 to present',h:'Role · Student team or lab',p:'The subsystem or project you were responsible for.'},
+  {w:'2022 to 2026',h:'BS Design, Stanford University',p:'Product Realization and Manufacturing track. Relevant courses or honors.'}
+];
+const clients=[
+  {a:'nyt',w:'The New York Times',p:'Short summary of the brief, what you designed, and what came of it.',tags:['Your role','Year','Medium']},
+  {a:'sun',w:'Sunrise Senior Living',p:'Short summary of the brief, what you designed, and what came of it.',tags:['Your role','Year','Medium']}
+];
+const facts=[['Degree','BS Design, Stanford'],['Track','Product Realization & Manufacturing'],['Graduating','2026'],['Focus','Human spaceflight'],['Based in','City, open to relocation']];
+const skills=[
+  {h:'Design',l:['Industrial design','Human factors','Sketching and rendering','User research']},
+  {h:'Engineering',l:['SolidWorks','Fusion 360','GD&T','Design for manufacturing']},
+  {h:'Making',l:['CNC machining','3D printing','Sheet metal','Laser cutting']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('proj').innerHTML=projects.map(p=>`
-  <article class="proj">
-    <div class="img">${icons[p.i]}</div>
-    <div class="body">
-      <h3>${esc(p.t)}</h3>
-      <p>${esc(p.d)}</p>
-      <div class="tags">${p.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-      <div class="links"><a href="#projects">Write-up</a><a href="#projects">Code</a></div>
-    </div>
-  </article>`).join('');
-document.getElementById('sk').innerHTML=skills.map(s=>`<div><h3>${esc(s.h)}</h3><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-document.getElementById('tl').innerHTML=exp.map(e=>`<li><h3>${esc(e.r)}</h3><div class="when">${esc(e.w)}</div><p>${esc(e.d)}</p></li>`).join('');
-document.getElementById('yr').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const four=a=>a.map(x=>`<div>${ic[x.i]}<h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div>`).join('');
+$('focus').innerHTML=four(focus);
+$('process').innerHTML=four(process);
+$('cases').innerHTML=cases.map(c=>`<article class="case"><div class="art">${art[c.a]}</div><div><div class="meta">${esc(c.m)}</div><h2>${esc(c.t)}</h2><p class="d">${esc(c.d)}</p><dl><dt>What I did</dt><dd>${esc(c.r)}</dd><dt>Team and time</dt><dd>${esc(c.tl)}</dd></dl></div></article>`).join('');
+$('tl').innerHTML=exp.map(e=>`<div><span class="w">${esc(e.w)}</span><div><h3>${esc(e.h)}</h3><p>${esc(e.p)}</p></div></div>`).join('');
+$('clients').innerHTML=clients.map(c=>`<article class="client"><div class="art">${art[c.a]}</div><div class="b"><div class="who">${esc(c.w)}</div><p>${esc(c.p)}</p><span class="ph">Need: your summary and photos of this project</span><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+$('facts').innerHTML=facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('');
+$('skills').innerHTML=skills.map(s=>`<div><h3>${esc(s.h)}</h3><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+// stars
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+$('stars').innerHTML=Array.from({length:180},()=>`<circle cx="${(rnd()*1600).toFixed(0)}" cy="${(rnd()*640).toFixed(0)}" r="${(rnd()*1.3+.3).toFixed(2)}" opacity="${(rnd()*.7+.2).toFixed(2)}"/>`).join('');
+
+// tabs
+const names=['spaceflight','design','about'];
+const tabs=names.map(n=>$('t-'+n));
+const show=(n,focus)=>{
+  if(!names.includes(n))n='spaceflight';
+  names.forEach((m,i)=>{const on=m===n;$(m).hidden=!on;tabs[i].setAttribute('aria-selected',on);tabs[i].tabIndex=on?0:-1});
+  if(focus)tabs[names.indexOf(n)].focus();
+};
+const go=n=>{if(location.hash!=='#'+n)history.replaceState(null,'','#'+n);show(n);scrollTo(0,0)};
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>go(names[i]));
+  t.addEventListener('keydown',e=>{
+    const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+    if(d){e.preventDefault();const n=names[(i+d+3)%3];go(n);show(n,true)}
+  });
+});
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+document.querySelector('.mark').addEventListener('click',e=>{e.preventDefault();go('spaceflight')});
+document.querySelector('a[href="#work"]').addEventListener('click',e=>{e.preventDefault();$('work').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 }
 </script>
 </body>
