@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars Polar Rover · Will Neal-Boyd</title>
+<meta name="claude:search" content="A project case study for a student-built polar rover meant to cross Antarctica autonomously, told as a short scrolling timeline. Black background, white type, key figures and photo slots.">
+<meta name="description" content="Mars Polar Rover: a Stanford Student Space Initiative project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="draft" role="note">This page is still being built. Sections in dashed yellow boxes are coming soon.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Will Neal-Boyd</a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="../index.html#spaceflight">Home</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="phead">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <div class="meta">Stanford Student Space Initiative · Feb 2023 to Jun 2024</div>
+      <h1>Mars Polar Rover</h1>
+      <p class="lede">A rover built to drive autonomously halfway across the continent of Antarctica on a six-month journey, taking scientific measurements along the way to simulate exploring the ice caps of Mars.</p>
+      <div class="stats">
+        <div><b>6 months</b><span>planned journey</span></div>
+        <div><b>Half</b><span>of Antarctica to cross, autonomously</span></div>
+        <div><b>3</b><span>structures I prototyped</span></div>
+        <div><b>20+</b><span>students in the Mars group I co-led</span></div>
+      </div>
+      <div class="art"><span class="card">Rover photo coming</span></div>
+    </div>
+  </div>
+
+  <div class="tline wrap"><div class="rail">
+    <div class="fill"></div>
+
+    <article class="step">
+      <div>
+        <div class="when">February 2023</div>
+        <h2>The mechanical team</h2>
+        <p>I joined the rover’s mechanical team and prototyped different versions of its key structures.</p>
+        <ul>
+          <li>The chassis.</li>
+          <li>The battery-protection structure.</li>
+          <li>The solar panel alignment.</li>
+        </ul>
+      </div>
+      <div class="art"><span class="card">Photo of the first prototype</span></div>
+    </article>
+
+    <article class="step">
+      <div>
+        <div class="when">March 2023 to March 2024</div>
+        <h2>Co-leading SSI Mars</h2>
+        <p>I co-led SSI’s Mars group, a team of more than 20 students working on several aerospace projects. I organized meetings, events, budgets and the workspace, and set up the rover’s workspace so the team could build efficiently and safely.</p>
+      </div>
+      <div class="art"><span class="card">Photo of the workspace or team</span></div>
+    </article>
+
+    <article class="step">
+      <div>
+        <div class="when">Date coming soon</div>
+        <h2>A heavier-duty second prototype</h2>
+        <p>For the second prototype we turned a scrapped electric wheelchair into the base of a heavier-duty rover, with car batteries mounted in the center.</p>
+        <span class="ph">Coming soon: what you designed for this version and how testing went</span>
+      </div>
+      <div class="art"><span class="card">Photo of the second prototype</span></div>
+    </article>
+  </div></div>
+
+  <div class="wrap next">
+    <a href="mars-brics.html"><small>Previous project</small>← Mars BRICS to Mars 3D Printer</a>
+    <a href="../index.html#projects" style="text-align:right"><small>Back to</small>All projects</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Will Neal-Boyd</span><a class="back" href="../index.html#projects">All projects</a></div></footer>
+<script>
+{
+document.getElementById('yr').textContent=new Date().getFullYear();
+const steps=[...document.querySelectorAll('.step')];
+const fill=document.querySelector('.rail .fill'),line=document.querySelector('.rail');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{rootMargin:'0px 0px -15% 0px'});
+  steps.forEach(s=>io.observe(s));
+}else steps.forEach(s=>s.classList.add('on'));
+if(fill&&line){
+  const draw=()=>{const r=line.getBoundingClientRect();const h=Math.min(Math.max(innerHeight*.75-r.top,0),r.height);fill.style.height=h+'px'};
+  addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+}
+}
+</script>
+</body>
+</html>
