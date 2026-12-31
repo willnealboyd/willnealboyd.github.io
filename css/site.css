@@ -190,3 +190,17 @@ figure.art figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 .figs{display:grid;gap:20px}
 figure.art video{border-radius:4px;border:1px solid var(--line);width:100%;aspect-ratio:1152/450;object-fit:cover;display:block;background:#0b0b0b}
 .phead .role{color:#d8dee4;max-width:60ch;margin-top:16px;font-size:16px;line-height:1.6}.phead .role b{color:#fff;font-weight:600}
+/* hover/focus grow: clickable things only */
+@media (prefers-reduced-motion:no-preference){
+.btn,.video,.pcard .art,[role=tab],.navlinks a,.back,.next a,.contact a,.mark{transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .2s,background-color .2s,color .2s,border-color .2s}
+.back,.next a:first-child,.mark{transform-origin:left center}
+.mark{display:inline-block}
+.next a:last-child{transform-origin:right center}
+.btn:hover,.btn:focus-visible{transform:scale(1.05)}
+.pcard:hover .art,.pcard:focus-visible .art{transform:scale(1.03)}
+.video:hover,.video:focus-visible{transform:scale(1.02)}
+[role=tab]:hover,[role=tab]:focus-visible,.navlinks a:hover,.navlinks a:focus-visible,.mark:hover,.mark:focus-visible{transform:scale(1.06)}
+.back:hover,.back:focus-visible,.next a:hover,.next a:focus-visible{transform:scale(1.04)}
+.contact a:hover,.contact a:focus-visible{transform:scale(1.02)}
+}
+.pcard .art,.video{will-change:transform}
