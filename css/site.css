@@ -175,3 +175,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .video:hover .vlabel{text-decoration:underline}
 .watch{padding-block:clamp(40px,6vw,80px)}.watch .video{max-width:1000px}
 .step.solo{grid-template-columns:minmax(0,1fr)}
+.art.free{aspect-ratio:auto;display:block}
+.art.free img{height:auto}
+figure.art{margin:0;display:block;overflow:visible;border:0;background:none}
+figure.art img{border-radius:4px;border:1px solid var(--line);aspect-ratio:4/3;object-fit:cover;width:100%;display:block}
+figure.art.free img{aspect-ratio:auto}
+figure.art figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.joined{position:relative;padding:0 0 clamp(64px,9vw,120px) 40px}
+.joined::before{content:"";position:absolute;left:-3px;top:2px;width:21px;height:21px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px rgba(255,255,255,.15)}
+.joined span{display:inline-block;background:var(--ink);color:#000;font-weight:500;border-radius:999px;padding:4px 14px}
+.step .btn{margin-top:8px}
