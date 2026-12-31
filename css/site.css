@@ -204,3 +204,22 @@ figure.art video{border-radius:4px;border:1px solid var(--line);width:100%;aspec
 .contact a:hover,.contact a:focus-visible{transform:scale(1.02)}
 }
 .pcard .art,.video{will-change:transform}
+
+/* scroll-to-explode */
+.explode{height:380vh;position:relative;border-bottom:1px solid var(--line)}
+.explode .stage{position:sticky;top:65px;height:calc(100vh - 65px);height:calc(100svh - 65px);overflow:hidden}
+.explode canvas,.explode .still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.explode canvas.frames,.explode .still{object-fit:contain;inset:3% 0 auto;height:94%}
+.explode[data-mode="3d"] .still,.explode[data-mode="frames"] .still{display:none}
+.explode .caps{position:absolute;inset:auto 0 clamp(24px,6vh,64px);pointer-events:none}
+.explode .cap{position:absolute;left:max(16px,4vw);right:max(16px,4vw);bottom:0;max-width:340px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s}
+.explode .cap.on{opacity:1;transform:none}
+.explode .cap h2{font-size:clamp(26px,3vw,40px)}
+.explode .cap p{color:#d4d4d4;margin-top:10px}
+@media(max-width:760px){.explode .stage{top:85px;height:calc(100svh - 85px)}.explode canvas,.explode canvas.frames,.explode .still{height:calc(100% - 150px);inset:0 0 auto}}
+.explode[data-mode="still"]{height:auto}
+.explode[data-mode="still"] .stage{position:relative;top:0;height:auto;padding-bottom:40px}
+.explode[data-mode="still"] .still{position:static;height:70vh}
+.explode[data-mode="still"] .caps{position:static;display:grid;gap:24px}
+.explode[data-mode="still"] .cap{position:static;opacity:1;transform:none}
+.explode[data-mode="still"] .cap:first-child{display:none}

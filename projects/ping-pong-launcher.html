@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ping Pong Launcher · Will Neal-Boyd</title>
+<meta name="claude:search" content="A project case study whose centerpiece is an exploded CAD view. As the reader scrolls, a ping pong ball launcher comes apart piece by piece, and scrolling back puts it together. Black background, white type.">
+<meta name="description" content="Ping Pong Launcher: a 3D printed launcher Will Neal-Boyd designed for ME102 at Stanford.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css?v=20261231c">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="draft" role="note">This page is still being built. Sections in dashed yellow boxes are coming soon.</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../index.html">Will Neal-Boyd</a>
+    <nav class="navlinks" aria-label="Sections">
+      <a href="../index.html#spaceflight">Home</a>
+      <a href="../index.html#projects" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#design">Design</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="phead">
+    <div class="wrap">
+      <a class="back" href="../index.html#projects">← All projects</a>
+      <div class="meta">Stanford ME102 · Team project</div>
+      <h1>Ping Pong Launcher</h1>
+      <p class="lede">A ping pong ball launcher built for ME102 at Stanford. I came up with the design, modeled in Fusion 360. The body is 3D printed in white PLA, with metal hardware.</p>
+    </div>
+  </div>
+
+  <!-- Scroll-to-explode view. Set data-model="../models/launcher.glb" to switch from video frames to the real 3D model. -->
+  <div class="explode" data-frames="49" data-frame-path="../img/launcher/">
+    <div class="stage">
+      <img class="still" src="../img/launcher/still.webp" alt="Exploded view of the launcher: a base with two curved side plates, a barrel, an upright tube, slotted plates, rods and springs">
+      <div class="wrap caps">
+        <div class="cap on"><h2>Assembled</h2><p>Keep scrolling to take it apart.</p></div>
+        <div class="cap"><h2>3D printed parts</h2><p>The base, barrel, upright tube and plates are printed in white PLA.</p></div>
+        <div class="cap"><h2>Metal hardware</h2><p>The metal pieces are the only parts that aren’t printed.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="origin">
+    <div class="wrap head">
+      <h2>How it went</h2>
+      <p>The launcher didn’t perform as well as we wanted. <span class="ph">Coming soon: what fell short and what I’d change</span></p>
+    </div>
+  </section>
+
+  <div class="wrap next">
+    <a href="mars-polar-rover.html"><small>Previous project</small>← Mars Polar Rover</a>
+    <a href="bric.html" style="text-align:right"><small>Next project</small>BRIC →</a>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Will Neal-Boyd</span><a class="back" href="../index.html#projects">All projects</a></div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear()</script>
+<script type="module" src="../js/explode.js"></script>
+</body>
+</html>
