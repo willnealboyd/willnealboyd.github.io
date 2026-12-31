@@ -72,6 +72,10 @@ section{padding:clamp(56px,8vw,112px) 0;border-bottom:1px solid var(--line)}
 .case dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
 .case dt{color:var(--mute)}
 .case dd{margin:0}
+.case dd ul{margin:0;padding-left:18px;color:#d4d4d4}.case dd li{margin-bottom:6px}
+.case figure{margin:24px 0 0}.case figure img{width:100%;border-radius:4px;display:block;aspect-ratio:4/3;object-fit:cover}.case figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.card{font-family:"Inter Tight";font-weight:300;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;color:#e5e5e5;padding:24px;text-align:center;line-height:1.1}
+.case{align-items:start}
 .case .ph{margin-top:18px}
 @media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}.case:nth-child(even) .art{order:0}}
 
@@ -121,7 +125,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="draft" role="note">Preview draft. Text in dashed yellow boxes, and anything marked sample, will be replaced with Will’s real content.</div>
+<div class="draft" role="note">This site is still being built. Sections in dashed yellow boxes are coming soon.</div>
 
 <header class="top">
   <div class="wrap">
@@ -172,7 +176,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head">
         <h1>Projects</h1>
-        <p>Work from my university space club. <span class="ph">Waiting on your project details and photos</span></p>
+        <p>Hardware I’ve worked on with the Stanford Student Space Initiative, Stanford’s student space club. <span class="ph">Photos coming</span></p>
       </div>
       <div class="work" id="cases"></div>
     </div>
@@ -185,7 +189,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head">
         <h1>Experience</h1>
-        <p>Where I’ve worked in the space industry. <span class="ph">Waiting on your roles, dates and photos</span></p>
+        <p>Internships building hardware for the Moon and for critical materials here on Earth.</p>
       </div>
       <div class="work" id="jobs"></div>
     </div>
@@ -220,9 +224,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap about">
       <div class="bio">
         <h1 style="margin-bottom:32px">About</h1>
-        <p>I’m Will Neal-Boyd, finishing a BS in Design at Stanford in the Product Realization and Manufacturing track. I like the full arc of making something: talking to the people who’ll use it, sketching, building, testing, and getting it into production.</p>
-        <p>I want to spend my career on human spaceflight, designing the stations, habitats and systems that keep crews alive and let them do their best work. My strengths are industrial design and manufacturing, and I want to bring both to teams building for orbit, the Moon and Mars.</p>
-        <span class="ph">Draft bio: tell me what you’d change, plus a line about what got you into spaceflight</span>
+        <p>I’m Will Neal-Boyd, a senior studying Design at Stanford with a focus on product realization and manufacturing. I’m interested in rocket manufacturing, human spaceflight and sustainable technologies, and I’m driven by the challenge of turning ambitious ideas into real hardware through rapid iteration.</p>
+        <p>My goal is to work alongside teams building the infrastructure that will enable humanity’s future in space, from landing pads on the Moon to the habitats and stations crews will live in.</p>
+        <p>Outside engineering, I’ve volunteered on sea turtle restoration in Costa Rica and on microplastic cleanup and coral reef restoration in Thailand.</p>
       </div>
       <div class="facts" id="facts"></div>
     </div>
@@ -231,7 +235,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head">
         <h2>Skills and tools</h2>
-        <p>What I use day to day. <span class="ph">Sample list: confirm or edit</span></p>
+        <p>What I use day to day.</p>
       </div>
       <div class="skills" id="skills"></div>
     </div>
@@ -240,11 +244,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="head">
         <h2>Get in touch</h2>
-        <p>Email is the fastest way to reach me. I’m open to full-time roles starting after graduation. <span class="ph">Links go nowhere yet</span></p>
+        <p>I’m looking for roles in human spaceflight and aerospace manufacturing. LinkedIn is the best way to reach me for now. <span class="ph">Email and resume coming</span></p>
       </div>
       <div class="contact">
         <a href="#about"><small>Email</small><span>hello@willnealboyd.com</span></a>
-        <a href="#about"><small>LinkedIn</small><span>linkedin.com/in/…</span></a>
+        <a href="https://www.linkedin.com/in/will-neal-boyd/"><small>LinkedIn</small><span>linkedin.com/in/will-neal-boyd</span></a>
         <a href="#about"><small>Resume</small><span>Download PDF</span></a>
         <a href="https://github.com/willnealboyd"><small>GitHub</small><span>github.com/willnealboyd</span></a>
       </div>
@@ -269,36 +273,48 @@ const process=[
   {h:'Prototype',p:'Build fast in foam, print, sheet metal or machined parts.'},
   {h:'Test and refine',p:'Put it in people’s hands, measure, and iterate toward production.'}
 ];
-// Photos: put files in img/ and set img:'img/name.jpg' on a project to show it
-const pic=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:'Photos coming';
-// Fill these in as details arrive. img:'img/name.jpg' shows a photo.
+// Photos: put files in img/ and set img:'img/name.jpg'. With no photo the slot shows the title.
+const pic=(src,alt,t)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`:`<span class="card">${esc(t)}</span>`;
 const cases=[
-  {img:'',m:'Space club',t:'Project title',d:'What the project was, what you designed or built, and how it turned out.',r:'Your role and the tools you used',tl:'Team size and dates'},
-  {img:'',m:'Space club',t:'Project title',d:'What the project was, what you designed or built, and how it turned out.',r:'Your role and the tools you used',tl:'Team size and dates'}
+  {m:'Stanford Student Space Initiative · Feb 2023 to Jun 2024',t:'Mars Polar Rover',
+   d:'A rover built to drive autonomously halfway across Antarctica on a six-month journey, taking scientific measurements along the way to simulate exploring the ice caps of Mars.',
+   r:['Prototyped versions of the chassis, the battery-protection structure and the solar panel alignment on the mechanical team.','On the second prototype, helped turn a scrapped electric wheelchair into the base of a heavier-duty rover with car batteries at its center.','Co-led SSI’s Mars group of 20+ students from Mar 2023 to Mar 2024, running meetings, events, budgets and the workspace.'],
+   tl:'Mechanical team, then Mars co-lead'},
+  {m:'Stanford Student Space Initiative · Sep 2022 to Apr 2025',t:'Mars BRICS and 3D Printer',
+   d:'A large-scale 3D printer that extrudes Martian regolith bound with a biopolymer, aimed at building habitats on other planets. Just before I joined, the team flew a biopolymer-bound Martian brick to the International Space Station on CRS-25, where it spent 36 days in orbit before splashing down.',
+   r:['Co-led the printer team from Mar 2024 to Apr 2025, setting weekly schedules, timelines, progress summaries and budgets.','Built test equipment for studying how the biopolymer-bound material flows through our extruder tubes.','Helped build a centrifuge to test the flown material at 2 g after its time in 0 g.','Fusion 360, 3D printing, soldering and rapid prototyping.'],
+   tl:'Small student team, co-lead'}
 ];
 const jobs=[
-  {img:'',m:'Role title · Dates',t:'Astroport',d:'What the company does, what you worked on, and what you delivered.',r:'Your main responsibilities',tl:'Team and location'},
-  {img:'',m:'Role title · Dates',t:'Solcoa',d:'What the company does, what you worked on, and what you delivered.',r:'Your main responsibilities',tl:'Team and location'}
+  {img:'img/astroport-robot.jpg',alt:'Astroport lunar robot strapped to a trailer',m:'Mechanical Engineering Intern · Jun to Aug 2024 · San Antonio, TX',t:'Astroport Space Technologies',
+   d:'Astroport develops lunar landing pads and the technology to build lasting infrastructure on the Moon’s surface. My main project was redesigning the gantry system for a lunar robot so it moves mold structures for lunar bricks precisely in the X and Z directions, using cheaper materials while improving structural integrity.',
+   r:['Led a group of three interns on the gantry project, setting timelines, goals and weekly write-ups for our mechanical engineering lead.','Designed in SolidWorks and fabricated structural and electrical parts by milling, 3D printing and soldering the gantry’s controls.','Created a full 2D drawing package with BOM covering every part and subassembly.','Ran research with lunar simulants and organized the experimental data.'],
+   tl:'Gantry project lead, team of 3 interns',
+   img2:'img/astroport-panel.jpg',alt2:'Will speaking on a panel in an Astroport shirt',cap2:'Speaking on the Q&A panel at the Texas Workforce Commission’s National Intern Day, alongside a fellow intern and Astroport’s CEO.'},
+  {m:'Engineering Intern · Aug to Sep 2025 · San Francisco, CA',t:'Solcoa Industries',
+   d:'Solcoa recycles end-of-life magnets into rare earth metals for EVs, wind energy and defense, building a carbon-zero supply chain in North America. I followed the pyrometallurgical process all the way through, from stripping the coating off recycled magnets to pulling out finished neodymium.',
+   r:['Ran fluid and pressure systems with valves, seals, fittings, sensors and thermocouples.','Set up experiments, watched real-time data and fixed problems such as leaks so runs didn’t oxidize, then helped with post-run analysis.','Fabricated and prototyped with crane operations, CAD, drill presses, bandsaws and 3D printing.'],
+   tl:'R&D team intern'}
 ];
 const clients=[
   {img:'',w:'The New York Times',p:'Short summary of the brief, what you designed, and what came of it.',tags:['Your role','Year','Medium']},
   {img:'',w:'Sunrise Senior Living',p:'Short summary of the brief, what you designed, and what came of it.',tags:['Your role','Year','Medium']}
 ];
-const facts=[['Degree','BS Design, Stanford'],['Track','Product Realization & Manufacturing'],['Graduating','2026'],['Focus','Human spaceflight'],['Based in','City, open to relocation']];
+const facts=[['Degree','BS Design, Stanford'],['Track','Product Realization & Manufacturing'],['Graduating','June 2027'],['Focus','Human spaceflight'],['Based in','Stanford, CA']];
 const skills=[
-  {h:'Design',l:['Industrial design','Human factors','Sketching and rendering','User research']},
-  {h:'Engineering',l:['SolidWorks','Fusion 360','GD&T','Design for manufacturing']},
-  {h:'Making',l:['CNC machining','3D printing','Sheet metal','Laser cutting']}
+  {h:'Design and CAD',l:['SolidWorks','Fusion 360','Engineering drawings','Rapid prototyping']},
+  {h:'Making',l:['3D printing','Laser cutting','Milling','Soldering']},
+  {h:'Leadership',l:['Project leadership','Data organization','Troubleshooting','Budgets and timelines']}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const four=a=>a.map(x=>`<div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></div>`).join('');
 $('focus').innerHTML=four(focus);
 $('process').innerHTML=four(process);
-const caseHTML=c=>`<article class="case"><div class="art">${pic(c.img,c.t)}</div><div><div class="meta">${esc(c.m)}</div><h2>${esc(c.t)}</h2><p class="d">${esc(c.d)}</p><dl><dt>What I did</dt><dd>${esc(c.r)}</dd><dt>Team and time</dt><dd>${esc(c.tl)}</dd></dl></div></article>`;
+const caseHTML=c=>`<article class="case"><div class="art">${pic(c.img,c.alt||c.t,c.t)}</div><div><div class="meta">${esc(c.m)}</div><h2>${esc(c.t)}</h2><p class="d">${esc(c.d)}</p><dl><dt>Role</dt><dd>${esc(c.tl)}</dd><dt>What I did</dt><dd><ul>${[].concat(c.r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></dd></dl>${c.img2?`<figure><img src="${esc(c.img2)}" alt="${esc(c.alt2)}" loading="lazy"><figcaption>${esc(c.cap2)}</figcaption></figure>`:''}</div></article>`;
 $('cases').innerHTML=cases.map(caseHTML).join('');
 $('jobs').innerHTML=jobs.map(caseHTML).join('');
-$('clients').innerHTML=clients.map(c=>`<article class="client"><div class="art">${pic(c.img,c.w)}</div><div class="b"><div class="who">${esc(c.w)}</div><p>${esc(c.p)}</p><span class="ph">Need: your summary and photos of this project</span><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+$('clients').innerHTML=clients.map(c=>`<article class="client"><div class="art">${pic(c.img,c.w,c.w)}</div><div class="b"><div class="who">${esc(c.w)}</div><p>${esc(c.p)}</p><span class="ph">Need: your summary and photos of this project</span><div class="tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div></article>`).join('');
 $('facts').innerHTML=facts.map(f=>`<div><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('');
 $('skills').innerHTML=skills.map(s=>`<div><h3>${esc(s.h)}</h3><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 $('yr').textContent=new Date().getFullYear();
