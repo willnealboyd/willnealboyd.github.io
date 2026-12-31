@@ -56,7 +56,7 @@
         <p>Building on the Moon or Mars means using the materials already there. BRIC worked with a biopolymer-bound soil composite: Martian regolith simulant mixed with a protein binder. Add water, let it dry, and the protein bridges between the grains harden into a concrete-like brick.</p>
         <p>The team’s question was simple: how does gravity change the way these bricks form?</p>
       </div>
-      <figure class="art free"><img src="../img/bric-payload-model.jpg" alt="CAD model of the BRIC payload: stacked brick-making modules inside a clear two-layer enclosure, 140 by 90 by 90 mm" loading="lazy"><figcaption>CAD model of the payload. Figure: BRIC team, Stanford Student Space Initiative.</figcaption></figure>
+      <figure class="art free"><img src="../img/bric-payload-assembly.jpg" alt="Labeled CAD model of the full BRIC payload, 140 by 90 by 90 mm: stacked brick-making modules with an enclosed Raspberry Pi Zero, 12 pinch valves and 2 levels of containment" loading="lazy"><figcaption>The full payload: an enclosed Raspberry Pi Zero, 12 pinch valves and 2 levels of containment, in a 140 × 90 × 90 mm box. Figure: BRIC team, Stanford Student Space Initiative.</figcaption></figure>
     </article>
 
     <article class="step">
@@ -109,9 +109,19 @@
         <p>I’m one of the co-authors of the team’s final report on the experiment.</p>
       </div>
       <div class="figs">
+        <figure class="art"><video class="loop" src="../video/bric-centrifuge.mp4" poster="../img/bric-centrifuge-still.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The centrifuge spinning two white payload boxes around on a shelf, next to its emergency stop"></video><figcaption>The centrifuge running, May 2023.</figcaption></figure>
         <figure class="art"><img src="../img/bric-2g-brick.jpg" alt="A small reddish brick of Mars soil simulant set in a gray 3D-printed mold, next to a steel ruler showing it is about 1 cm across" loading="lazy"><figcaption>A finished brick from our ground tests, July 2023.</figcaption></figure>
         <figure class="art"><img src="../img/bric-test-module.jpg" alt="A red 3D-printed test module with a finished brick in its mold, tubing and a servo, held over a workbench" loading="lazy"><figcaption>A ground-test module with a brick in its mold.</figcaption></figure>
       </div>
+    </article>
+
+    <article class="step">
+      <div>
+        <div class="when">Summer 2023</div>
+        <h2>Looking inside the bricks</h2>
+        <p>To see how gravity changed the bricks, the team scanned them with an X-ray microscope. The micro-CT scans show each brick’s inside in thin slices: the light shapes are grains of regolith simulant, and the dark regions are voids. Comparing bricks formed in space, on Earth and on the centrifuge shows how gravity changes the way the protein binds the grains together.</p>
+      </div>
+      <figure class="art"><img src="../img/bric-ct-scan.jpg" alt="Grayscale X-ray micro-CT slice of a brick on a monitor, showing light regolith grains packed in a mold, with one area circled in red" loading="lazy"><figcaption>A micro-CT slice of one of our bricks, July 2023.</figcaption></figure>
     </article>
 
     <article class="step solo">
@@ -145,6 +155,9 @@ if(fill&&line){
   addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
 }
 }
+</script>
+<script>
+(function(){var m=matchMedia('(prefers-reduced-motion: reduce)');function set(){document.querySelectorAll('video.loop').forEach(function(v){if(m.matches){v.removeAttribute('autoplay');v.pause();}else{var p=v.play&&v.play();p&&p.catch(function(){});}});}set();m.addEventListener&&m.addEventListener('change',set);})();
 </script>
 </body>
 </html>

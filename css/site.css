@@ -188,3 +188,4 @@ figure.art figcaption{color:var(--mute);font-size:14px;margin-top:8px}
 .phead figure.art.cover{margin-top:clamp(28px,4vw,48px)}
 .phead figure.art.cover img{aspect-ratio:21/9}
 .figs{display:grid;gap:20px}
+figure.art video{border-radius:4px;border:1px solid var(--line);width:100%;aspect-ratio:1152/450;object-fit:cover;display:block;background:#0b0b0b}
